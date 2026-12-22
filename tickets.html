@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Music Fest 2025 — Tickets</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-gray-50 text-gray-900"><header class="bg-gradient-to-r from-purple-700 to-purple-900 text-white py-12">
+ <div class="max-w-6xl mx-auto px-6 text-center"> <h1 class="text-4xl font-bold">Tickets — Music Fest 2025</h1> <p class="mt-2">Secure your spot. Limited VIP and Backstage passes.</p> </div> </header> <main class="max-w-7xl mx-auto px-6 py-12"> <section class="grid md:grid-cols-2 gap-8"</section>
+      <!-- Ticket cards -->
+      <div>
+        <div class="bg-gradient-to-r from-purple-600 to-purple-800 text-white rounded-2xl p-10 card-shadow mb-6">
+          <h3 class="text-xl font-semibold">General Admission</h3>
+          <p class="text-white-600">Access to all stages for all days.</p>
+          <p class="text-3xl font-extrabold mt-4">£150</p>
+        </div>
+
+       <div class="bg-gradient-to-r from-purple-600 to-purple-800 text-white rounded-2xl p-10 card-shadow mb-6">
+          <h3 class="text-xl font-semibold">VIP</h3>
+          <p class="text-white-600">Lounge access, dedicated bar, closer to stage.</p>
+          <p class="text-3xl font-extrabold mt-4">£450</p>
+        </div>
+
+        <div class="bg-gradient-to-r from-purple-600 to-purple-800 text-white rounded-2xl p-10 card-shadow mb-6">
+          <h3 class="text-xl font-semibold">Premium</h3>
+          <p class="text-white-600">Meet & greet + VIP perks.</p>
+          <p class="text-3xl font-extrabold mt-4">£1000</p>
+        </div>
+      </div>
+
+      <!-- Purchase form -->
+      <div>
+        <div class="bg-white rounded-2xl p-8 card-shadow border-2 border-purple-500">
+          <h2 class="text-2xl font-bold mb-4">Buy Tickets</h2>
+
+          <form id="purchaseForm" class="space-y-4" onsubmit="return handleSubmit(event)">
+            <label class="block">
+              <span class="font-medium">Full name</span>
+              <input id="name" type="text" required class="mt-1 block w-full p-3 border rounded-lg" />
+            </label>
+
+            <label class="block">
+              <span class="font-medium">Email</span>
+              <input id="email" type="email" required class="mt-1 block w-full p-3 border rounded-lg" />
+            </label>
+
+            <label class="block">
+             <span class="font-medium">Phone number</span>
+             <input 
+             id="phone" 
+             type="tel" 
+             required 
+             placeholder="+44 4586 273445"
+            class="mt-1 block w-full p-3 border rounded-lg"./>
+           </label>
+
+            <label class="block">
+              <span class="font-medium">Ticket type</span>
+              <select id="ticketType" required class="mt-1 block w-full p-3 border rounded-lg">
+                <option value="general">General Admission — £150</option>
+                <option value="vip">VIP — £450</option>
+                <option value="backstage">Premium — £1000</option>
+              </select>
+            </label>
+
+            <label class="block">
+              <span class="font-medium">Quantity</span>
+              <input id="quantity" type="number" value="1" min="1" max="10" required class="mt-1 block w-full p-3 border rounded-lg" />
+            </label>
+
+            <label class="block">
+         <span class="font-medium">Payment method</span>
+         <select id="payment" required class="mt-1 block w-full p-3 border rounded-lg">
+          <option value="">Select payment method</option>
+           <option value="creditcard">Credit Card</option>
+           <option value="debitcard">Debit Card</option>
+           <option value="paypal">PayPal</option>
+        </select>
+       </label>
+
+          <label class="flex items-start gap-3 mt-2">
+       <input id="agree" type="checkbox" required class="h-5 w-5 mt-1" />
+       <span class="text-sm">
+      I agree to the  
+      <a href="/terms" class="underline text-purple-800 font-semibold">Terms & Conditions</a>.
+        </span>
+     </label>
+
+            <div id="status" class="text-sm text-gray-600"></div>
+
+            <button id="submitBtn" type="submit" class="w-full bg-gradient-to-r from-purple-600 to-purple-800 text-white px-4 py-3 rounded-lg font-bold shadow-lg">Buy Now</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-8 text-sm text-gray-600">
+    © 2025 Music Fest
+  </footer>
+
+  <script>
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById('status');
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      statusEl.textContent = 'Processing order...';
+
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        ticketType: document.getElementById('ticketType').value,
+        quantity: Number(document.getElementById('quantity').value)
+      };
+
+      try {
+        const res = await fetch('/api/purchase', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          statusEl.innerHTML = `<strong class="text-green-700">Success:</strong> Order #${data.orderId} — we sent a confirmation to ${payload.email}.`;
+          document.getElementById('purchaseForm').reset();
+        } else {
+          statusEl.innerHTML = `<strong class="text-red-700">Error:</strong> ${data.error || 'Unable to complete purchase.'}`;
+        }
+      } catch (err) {
+        statusEl.innerHTML = `<strong class="text-red-700">Network error:</strong> ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>

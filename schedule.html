@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Fest 2025 — Schedule</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-b from-black via-[#0a0a1a] to-[#1a1a2e] text-white">
+
+
+  <header class="bg-gradient-to-r from-purple-700 to-purple-900 text-white py-16 bg-cover bg-center" style="background-image: url('images/schedule-banner.jpg');">
+    <div class="bg-purple-900 bg-opacity-60 py-10 px-6 text-center rounded-xl max-w-6xl mx-auto">
+      <h1 class="text-5xl font-extrabold">MusicFest2025 Schedule</h1>
+      <p class="mt-3 text-lg opacity-90">See who performs and when across both days.</p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-12">
+
+    <!-- Day Filter Buttons -->
+    <div class="flex justify-center gap-4 mb-8">
+      <button 
+  class="day-btn bg-purple-700 text-white px-5 py-2 rounded-lg font-semibold
+         transition duration-200 hover:brightness-125 hover:shadow-[0_0_10px_#a855f7]"
+  onclick="showDay('day1')">
+  Day 1
+</button>
+
+<button 
+  class="day-btn bg-gray-300 text-gray-800 px-5 py-2 rounded-lg font-semibold
+         transition duration-200 hover:brightness-125 hover:shadow-[0_0_10px_#a855f7]"
+  onclick="showDay('day2')">
+  Day 2
+</button>
+
+    </div>
+
+    <!-- Day 1 Schedule -->
+    <section id="day1" class="day-section">
+      <h2 class="text-3xl font-bold mb-4 text-purple-800">Day 1 — Friday</h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl shadow-md p-5 border-l-[6px] border-purple-700
+            transition duration-200 hover:shadow-[0_0_20px_#a855f7] hover:scale-[1.03] hover:bg-gray-100">
+          <p class="text-sm text-gray-500">3:00 - 4:00 PM</p>
+          <h3 class="text-xl font-semibold text-purple-900">Clavish</h3>
+          <p class="text-gray-700">Main Stage</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-5 border-l-[6px] border-purple-700
+            transition duration-200 hover:shadow-[0_0_20px_#a855f7] hover:scale-[1.03] hover:bg-gray-100">
+          <p class="text-sm text-gray-500">4:30  - 5:30 PM</p>
+          <h3 class="text-xl font-semibold text-purple-900">J Hus</h3>
+          <p class="text-gray-700">Side Stage</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-5 border-l-[6px] border-purple-700
+            transition duration-200 hover:shadow-[0_0_20px_#a855f7] hover:scale-[1.03] hover:bg-gray-100">
+          <p class="text-sm text-gray-500">6:00 - 8:00 PM</p>
+          <h3 class="text-xl font-semibold text-purple-900">Drake</h3>
+          <p class="text-gray-700">Main Stage</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day 2 Schedule -->
+    <section id="day2" class="day-section hidden">
+      <h2 class="text-3xl font-bold mb-4 text-purple-800">Day 2 — Saturday</h2>
+
+      <!-- Card-style layout for Day 2 -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl shadow-md p-5 border-l-[6px] border-purple-700
+            transition duration-200 hover:shadow-[0_0_20px_#a855f7] hover:scale-[1.03] hover:bg-gray-100">
+          <p class="text-sm text-gray-500">3:00 - 4:00 PM</p>
+          <h3 class="text-xl font-semibold text-purple-900">DBE</h3>
+          <p class="text-gray-700">Main Stage</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-5 border-l-[6px] border-purple-700
+            transition duration-200 hover:shadow-[0_0_20px_#a855f7] hover:scale-[1.03] hover:bg-gray-100">
+          <p class="text-sm text-gray-500">4:30 - 5:30 PM</p>
+          <h3 class="text-xl font-semibold text-purple-900">M Huncho</h3>
+          <p class="text-gray-700">Side Stage</p>
+        </div>
+
+       <div class="bg-white rounded-xl shadow-md p-5 border-l-[6px] border-purple-700
+            transition duration-200 hover:shadow-[0_0_20px_#a855f7] hover:scale-[1.03] hover:bg-gray-100">
+          <p class="text-sm text-gray-500">6:00 - 8:00 PM</p>
+          <h3 class="text-xl font-semibold text-purple-900">Dave</h3>
+          <p class="text-gray-700">Main Stage</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function showDay(day) {
+      document.getElementById('day1').classList.add('hidden');
+      document.getElementById('day2').classList.add('hidden');
+
+      document.getElementById(day).classList.remove('hidden');
+
+      const buttons = document.querySelectorAll('.day-btn');
+      buttons.forEach(btn => btn.classList.remove('bg-purple-700', 'text-white'));
+      buttons.forEach(btn => btn.classList.add('bg-gray-300', 'text-gray-800'));
+
+      const activeBtn = Array.from(buttons).find(btn => btn.textContent.includes(day === 'day1' ? 'Day 1' : 'Day 2'));
+      activeBtn.classList.remove('bg-gray-300', 'text-gray-800');
+      activeBtn.classList.add('bg-purple-700', 'text-white');
+    }
+  </script>
+
+</body>
+</html>

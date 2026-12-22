@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Fest 2025 — Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* Animated premium purple gradient */
+.animated-gradient {
+  background: linear-gradient(270deg, #6b21a8, #9333ea, #a855f7, #7e22ce);
+  background-size: 800% 800%;
+  animation: purpleShift 12s ease infinite;
+}
+
+@keyframes purpleShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+</style>
+</head>
+<body class="bg-gray-50 text-purple-900">
+
+  <!-- HEADER / NAV -->
+  <header class="animated-gradient text-white py-8">
+    <nav class="flex items-center space-x-6">
+      <h1 class="text-3xl font-extrabold tracking-wide">Music Fest 2025</h1>
+      <ul class="flex gap-6 text-lg">
+        <li><a href="index.html" class="hover:underline">Home</a></li>
+        <li><a href="schedule.html" class="hover:underline">Schedule</a></li>
+        <li><a href="tickets.html" class="hover:underline">Tickets</a></li>
+      </ul>
+          <a href="lineup.html" class="hover:text-purple-300 transition">Lineup</a>
+      </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative bg-cover bg-center py-32" style="background-image: url('images/hero-banner.jpg');">
+    <div class="absolute inset-0 bg-purple-900 bg-opacity-60"></div>
+    <div class="relative max-w-5xl mx-auto px-6 text-center text-white">
+      <h2 class="text-5xl font-extrabold mb-4">Music Fest 2025</h2>
+      <p class="text-xl mb-2">Sept 12 2025 · O2 Arena, London</p>
+      <p class="text-lg mb-8 opacity-90">A celebration of the best Rap and Grime.</p>
+      <a href="tickets.html" class="bg-purple-700 text-white font-semibold px-8 py-3 rounded-lg shadow hover:bg-purple-800 transition">Get Tickets</a>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <main class="max-w-6xl mx-auto px-6 py-16">
+    <section class="mb-16">
+      <h3 class="text-3xl font-bold mb-4 text-purple-900">About the Festival</h3>
+      <p class="text-gray-700 text-lg leading-relaxed max-w-3xl">
+        Music Fest 2025 brings together emerging stars and global icons for two unforgettable days of live performances.
+        Experience multiple stages, immersive light shows, and the vibrant energy of thousands of fans.
+      </p>
+    </section>
+
+    <!-- FEATURED ARTISTS -->
+    <section>
+      <h3 class="text-3xl font-bold mb-8 text-purple-900">Featured Artists</h3>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-xl shadow p-5 text-center">
+          <h4 class="text-xl font-semibold text-purple-900 mb-2">Drake</h4>
+          <p class="text-gray-600">Artist· Main Stage</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-5 text-center">
+          <h4 class="text-xl font-semibold text-purple-900 mb-2">Dave</h4>
+          <p class="text-gray-600"> Artist · Main Stage</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-5 text-center">
+          <h4 class="text-xl font-semibold text-purple-900 mb-2">M Huncho</h4>
+          <p class="text-gray-600"> Artist · Main Stage</p>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-8 text-sm text-gray-600 border-t">
+    © 2025 Music Fest — All Rights Reserved
+  </footer>
+
+</body>
+</html>
